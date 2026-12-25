@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+:root { --navy:#173f53; --teal:#087f83; --pale:#e8f5f3; --ink:#243746; --muted:#667784; --line:#dce5e9; }
+body { margin:0; font-family:Tahoma, Arial, sans-serif; background:#f3f6f8; color:var(--ink); }
+.site-header { background:var(--navy); color:white; padding:22px max(5vw,20px); display:flex; align-items:center; gap:14px; }
+.site-header h1 { margin:0 0 5px; font-size:22px; }
+.site-header p { margin:0; color:#d5e6eb; font-size:13px; }
+.brand-mark { width:46px; height:46px; display:grid; place-items:center; border:1px solid #8cb8c1; border-radius:12px; font-size:24px; }
+.container { width:min(1000px,92%); margin:28px auto; }
+.steps { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:16px; }
+.step { text-align:center; padding:12px 5px; border-radius:9px; background:#e4eaee; color:#647581; font-size:14px; }
+.step.active { background:var(--pale); color:var(--teal); border:1px solid #91c9c6; font-weight:bold; }
+.panel,.saved-panel { background:white; border:1px solid var(--line); border-radius:14px; padding:25px; box-shadow:0 5px 18px #18394a0a; }
+h2 { margin:0 0 8px; font-size:21px; }
+.hint { color:var(--muted); font-size:14px; margin:0 0 20px; line-height:1.7; }
+.card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
+.choice-card { text-align:right; border:1px solid var(--line); background:#fff; border-radius:11px; padding:17px; cursor:pointer; color:var(--ink); }
+.choice-card:hover,.choice-card:focus { border-color:var(--teal); background:#f3fbfa; outline:2px solid #d5efec; }
+.choice-card strong { display:block; margin-bottom:7px; color:var(--navy); }
+.choice-card small { color:var(--muted); }
+.hidden { display:none !important; }
+.text-button { border:0; background:none; color:var(--teal); padding:15px 0 0; cursor:pointer; font:inherit; }
+.legend { display:flex; gap:20px; flex-wrap:wrap; color:var(--muted); font-size:13px; margin:10px 0 15px; }
+.legend span { display:flex; align-items:center; gap:6px; }
+.legend i { width:10px; height:10px; border-radius:3px; display:inline-block; }
+.available-dot { background:#cdece6; } .booked-dot { background:#f5caca; } .break-dot { background:#e2e7eb; }
+.slot-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:9px; }
+.slot { border:1px solid #b8ddd7; background:#eaf7f4; color:#17645f; padding:12px 5px; border-radius:8px; cursor:pointer; font-weight:bold; }
+.slot:disabled { background:#f8e1e1; border-color:#efc4c4; color:#a14c4c; cursor:not-allowed; }
+.break-slot { background:#edf0f2; border:1px solid #d8dfe3; color:#64717a; text-align:center; padding:12px 5px; border-radius:8px; grid-column:1/-1; }
+form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+label { display:flex; flex-direction:column; gap:7px; font-size:14px; font-weight:bold; }
+input { width:100%; padding:12px; border:1px solid #cbd6dc; border-radius:8px; font:inherit; direction:rtl; }
+input:focus { outline:2px solid #cce9e5; border-color:var(--teal); }
+.error { color:#b3261e; min-height:16px; font-weight:normal; }
+.form-actions { grid-column:1/-1; display:flex; gap:10px; }
+button { font:inherit; }
+.primary-button,.secondary-button { border:0; padding:12px 20px; border-radius:8px; cursor:pointer; }
+.primary-button { background:var(--teal); color:white; }
+.secondary-button { background:#e9eef1; color:var(--ink); }
+#form-message { grid-column:1/-1; color:#b3261e; }
+.success-icon { width:58px; height:58px; border-radius:50%; display:grid; place-items:center; background:#e0f4eb; color:#16834c; font-size:32px; margin-bottom:15px; }
+.saved-panel { margin-top:18px; }
+.saved-panel h2 { font-size:18px; }
+.booking-row { border-top:1px solid var(--line); padding:12px 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:14px; }
+.empty { color:var(--muted); font-size:14px; }
+.footer-note { text-align:center; color:var(--muted); font-size:12px; margin:18px 0 30px; }
+@media(max-width:620px) { .panel,.saved-panel{padding:18px} form{grid-template-columns:1fr} .steps{grid-template-columns:repeat(2,1fr)} .site-header h1{font-size:18px} }

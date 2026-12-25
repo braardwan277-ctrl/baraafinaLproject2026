@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نظام حجز مواعيد مناقشة المشاريع النهائية</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-mark">م</div>
+    <div>
+      <h1>مناقشة المشاريع النهائية</h1>
+      <p>نظام حجز مواعيد المناقشة</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="steps" aria-label="مراحل الحجز">
+      <span class="step active" data-step="1">1. المساق</span>
+      <span class="step" data-step="2">2. المحاضر</span>
+      <span class="step" data-step="3">3. اليوم</span>
+      <span class="step" data-step="4">4. الموعد</span>
+    </nav>
+
+    <section class="panel">
+      <div id="course-stage" class="stage">
+        <h2>اختر المساق</h2>
+        <p class="hint">اختر المساق الذي تريد مناقشة مشروعك فيه.</p>
+        <div id="course-list" class="card-grid"></div>
+      </div>
+
+      <div id="instructor-stage" class="stage hidden">
+        <h2>اختر المحاضر</h2>
+        <p class="hint" id="selected-course-label"></p>
+        <div id="instructor-list" class="card-grid"></div>
+        <button class="text-button" id="back-course">العودة إلى المساقات</button>
+      </div>
+
+      <div id="day-stage" class="stage hidden">
+        <h2>اختر يوم المناقشة</h2>
+        <p class="hint" id="selected-instructor-label"></p>
+        <div id="day-list" class="card-grid"></div>
+        <button class="text-button" id="back-instructor">العودة إلى المحاضرين</button>
+      </div>
+
+      <div id="slot-stage" class="stage hidden">
+        <h2>اختر الموعد</h2>
+        <p class="hint" id="selected-day-label"></p>
+        <div class="legend">
+          <span><i class="available-dot"></i> متاح</span>
+          <span><i class="booked-dot"></i> محجوز</span>
+          <span><i class="break-dot"></i> استراحة</span>
+        </div>
+        <div id="slot-list" class="slot-grid"></div>
+        <button class="text-button" id="back-day">العودة إلى الأيام</button>
+      </div>
+
+      <div id="booking-stage" class="stage hidden">
+        <h2>بيانات الطالب وتأكيد الحجز</h2>
+        <p class="hint" id="booking-summary"></p>
+        <form id="booking-form" novalidate>
+          <label>الاسم الكامل
+            <input id="student-name" name="studentName" required minlength="3" maxlength="100"
+              pattern="[ء-يA-Za-z ]+" autocomplete="name" placeholder="مثال: أحمد محمد علي">
+            <small class="error" id="name-error"></small>
+          </label>
+          <label>الرقم الجامعي
+            <input id="student-id" name="studentId" required inputmode="numeric" pattern="[0-9]{10}"
+              maxlength="10" placeholder="10 أرقام">
+            <small class="error" id="id-error"></small>
+          </label>
+          <label>البريد الإلكتروني
+            <input id="student-email" name="email" type="email" required maxlength="100"
+              autocomplete="email" placeholder="student@example.com">
+            <small class="error" id="email-error"></small>
+          </label>
+          <label>عنوان المشروع
+            <input id="project-title" name="projectTitle" required minlength="5" maxlength="100"
+              placeholder="عنوان المشروع">
+            <small class="error" id="title-error"></small>
+          </label>
+          <div class="form-actions">
+            <button type="button" class="secondary-button" id="cancel-booking">رجوع</button>
+            <button type="submit" class="primary-button">تأكيد الحجز</button>
+          </div>
+        </form>
+        <div id="form-message" role="status" aria-live="polite"></div>
+      </div>
+
+      <div id="success-stage" class="stage hidden">
+        <div class="success-icon">✓</div>
+        <h2>تم تأكيد الحجز بنجاح</h2>
+        <p id="success-details"></p>
+        <button class="primary-button" id="new-booking">حجز موعد آخر</button>
+      </div>
+    </section>
+
+    <section class="saved-panel">
+      <h2>الحجوزات المحفوظة على هذا المتصفح</h2>
+      <p class="hint">هذه القائمة للتجربة المحلية، وتبقى محفوظة بعد تحديث الصفحة على المتصفح نفسه.</p>
+      <div id="saved-bookings"></div>
+    </section>
+    <p class="footer-note">مدة كل فترة 20 دقيقة · الدوام 08:00–15:00 · الاستراحة 11:00–12:00</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
